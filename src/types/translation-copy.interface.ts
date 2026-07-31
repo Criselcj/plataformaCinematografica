@@ -1,0 +1,51 @@
+import type { MovieFilter } from "../entities/movie-filter.type.js";
+import type { ServiceName } from "../entities/service-name.type.js";
+import type { ServiceState } from "../entities/service-state.type.js";
+
+export interface TranslationCopy {
+  documentTitle: string;
+  navLabel: string;
+  navLink: string;
+  switchLabel: string;
+  switchText: string;
+  favoriteCounterLabel: string;
+  favoriteCounterAria: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroCopy: string;
+  toolbarLabel: string;
+  sectionKicker: string;
+  sectionTitle: string;
+  searchPlaceholder: string;
+  filtersLabel: string;
+  emptyState: string;
+  loadingCatalog: string;
+  filteringMovies: string;
+  catalogError: string;
+  retry: string;
+  retryCatalogAria: string;
+  detailsButton: string;
+  favoriteAdd: string;
+  favoriteRemove: string;
+  favoriteAddAria: string;
+  favoriteRemoveAria: string;
+  closeModal: string;
+  posterAlt: string;
+  castLabel: string;
+  promotionsFallback: string;
+  reviewsTitle: string;
+  reviewsAvailable: string;
+  reviewsAverage: string;
+  reviewsHighlight: string;
+  reviewsUnavailable: string;
+  serviceStatusTitle: string;
+  serviceLabels: Record<ServiceName, string>;
+  serviceStates: Record<ServiceState, string>;
+  modalLabels: {
+    year: string;
+    duration: string;
+    rating: string;
+    director: string;
+  };
+  categories: Record<MovieFilter, string>;
+}

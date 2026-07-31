@@ -1,0 +1,13 @@
+{
+  "name": "cinema-prisma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cartelera resiliente en TypeScript con arquitectura por capas.",
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

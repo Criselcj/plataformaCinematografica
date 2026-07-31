@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartelera de Cine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Navegacion principal" id="mainNav">
+      <a class="brand" href="#">
+        <span class="brand-mark">C</span>
+        <span>Cinema Prisma</span>
+      </a>
+      <div class="nav-actions">
+        <button class="favorite-count" id="favoriteCounter" type="button">
+          <span id="favoriteCountValue">0</span>
+          <span id="favoriteCountLabel">favoritos</span>
+        </button>
+        <button class="language-toggle" id="languageToggle" type="button">EN</button>
+        <a class="ticket-link" id="ticketLink" href="#cartelera">Ver cartelera</a>
+      </div>
+    </nav>
+
+    <section class="hero-content">
+      <p class="eyebrow" id="heroEyebrow">Estrenos, clasicos y funciones destacadas</p>
+      <h1 id="heroTitle">Cartelera de cine para elegir tu proxima pelicula</h1>
+      <p class="hero-copy" id="heroCopy">
+        Explora peliculas por categoria, revisa su duracion y guarda tus favoritas para decidir que ver despues.
+      </p>
+      <aside class="promo-banner" id="promotionBanner" hidden></aside>
+    </section>
+  </header>
+
+  <main id="cartelera" class="main-shell">
+    <section class="service-status" id="serviceStatus" aria-label="Estado de servicios"></section>
+
+    <section class="toolbar" aria-label="Filtros de cartelera" id="toolbarSection">
+      <div>
+        <p class="section-kicker" id="sectionKicker">Cartelera</p>
+        <h2 id="sectionTitle">Peliculas disponibles</h2>
+      </div>
+
+      <label class="search-box" for="searchInput">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="searchInput" type="search" placeholder="Buscar por nombre, director o reparto">
+      </label>
+    </section>
+
+    <section class="filters" aria-label="Categorias" id="filtersSection">
+      <button class="filter-btn active" type="button" data-filter="all">Todas</button>
+      <button class="filter-btn" type="button" data-filter="action">Accion</button>
+      <button class="filter-btn" type="button" data-filter="sciFi">Ciencia ficcion</button>
+      <button class="filter-btn" type="button" data-filter="drama">Drama</button>
+      <button class="filter-btn" type="button" data-filter="animation">Animacion</button>
+      <button class="filter-btn" type="button" data-filter="thriller">Thriller</button>
+      <button class="filter-btn favorite-filter" type="button" data-filter="favorites">Favoritos</button>
+    </section>
+
+    <section class="movie-grid" id="movieGrid" aria-live="polite"></section>
+    <p class="empty-state" id="emptyState" hidden>No se encontraron peliculas con esos filtros.</p>
+  </main>
+
+  <div class="modal-overlay" id="movieModal" hidden>
+    <article class="movie-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Cerrar modal">&times;</button>
+      <div class="modal-poster">
+        <img id="modalImage" src="" alt="">
+      </div>
+      <div class="modal-content">
+        <p class="modal-category" id="modalCategory"></p>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-tagline" id="modalTagline"></p>
+
+        <dl class="details-grid">
+          <div>
+            <dt id="modalYearLabel">Año</dt>
+            <dd id="modalYear"></dd>
+          </div>
+          <div>
+            <dt id="modalDurationLabel">Duracion</dt>
+            <dd id="modalDuration"></dd>
+          </div>
+          <div>
+            <dt id="modalRatingLabel">Clasificacion</dt>
+            <dd id="modalRating"></dd>
+          </div>
+          <div>
+            <dt id="modalDirectorLabel">Director</dt>
+            <dd id="modalDirector"></dd>
+          </div>
+        </dl>
+
+        <p class="modal-description" id="modalDescription"></p>
+        <p class="cast" id="modalCast"></p>
+        <section class="review-panel" id="modalReviewPanel" aria-live="polite">
+          <h3 id="modalReviewsTitle">Resenas</h3>
+          <p id="modalReviewsSummary"></p>
+          <p id="modalReviewsHighlight"></p>
+        </section>
+
+        <button class="favorite-action" id="modalFavorite" type="button"></button>
+      </div>
+    </article>
+  </div>
+
+  <script type="module" src="./dist/app.js"></script>
+</body>
+</html>
